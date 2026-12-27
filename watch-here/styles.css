@@ -1,0 +1,1629 @@
+/* ==========================================================================
+   WATCH HERE v4.0 — DC Universe Infinite × "Batman: Hush" Comic Style
+   Palette inspired by DC Universe Infinite & Jim Lee / Alex Sinclair's Hush:
+   - DC Electric Blue (#006be6 / #0277bd)
+   - Alex Sinclair Gotham Storm Teal (#0f4c5c / #16697a / #2dd4bf)
+   - Batman Cowl Cobalt Navy (#0b192c / #102542 / #1d3e6e)
+   - Hush Logo Crimson Outline (#e11d2f / #ff3347)
+   - Utility-Belt Pouch Gold (#f5b700 / #eab308)
+   ========================================================================== */
+
+:root {
+  --dc-blue: #006be6;
+  --dc-blue-bright: #1d8cf8;
+  --dc-blue-deep: #0a3875;
+
+  --hush-teal-dark: #071925;
+  --hush-teal-mid: #0e3b4c;
+  --hush-teal-bright: #1985a1;
+  --hush-jade: #2dd4bf;
+
+  --hush-red: #e11d2f;
+  --hush-red-bright: #ff2e43;
+  --belt-gold: #f5b700;
+  --free-emerald: #10b981;
+
+  --bg-page: #0a101d;
+  --bg-surface: #111a2e;
+  --bg-card: #15213a;
+  --bg-card-hover: #1b2a4a;
+  --bg-sidebar: #0e1628;
+
+  --border-ink: #04070d;
+  --border-line: rgba(56, 189, 248, 0.22);
+  --border-bright: rgba(45, 212, 191, 0.6);
+
+  --text-white: #f8fafc;
+  --text-light: #cbd5e1;
+  --text-muted: #8ca0ba;
+
+  --font-heading: 'Oswald', 'Impact', 'Arial Narrow', 'Franklin Gothic Medium', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-page);
+  color: var(--text-white);
+  font-family: var(--font-body);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse 85% 45% at 50% 0%, rgba(25, 133, 161, 0.28) 0%, transparent 65%),
+    radial-gradient(circle at 88% 18%, rgba(0, 107, 230, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 12% 40%, rgba(225, 29, 47, 0.1) 0%, transparent 42%),
+    radial-gradient(rgba(56, 189, 248, 0.06) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 20px 20px;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   1. DC UNIVERSE INFINITE ELECTRIC-BLUE TOP NETWORK BAR
+   ========================================================================== */
+
+.dcu-top-strip {
+  background: linear-gradient(90deg, #0055c4 0%, #006be6 50%, #0077ff 100%);
+  height: 38px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  border-bottom: 2px solid #040812;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dcu-top-inner {
+  max-width: 1400px;
+  width: 100%;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dcu-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+}
+
+.dcu-tab-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 1rem;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+
+.dcu-tab-item.active-brand {
+  background: #ffffff;
+  color: var(--dc-blue);
+  transform: skewX(-14deg);
+  padding: 0 1.25rem;
+  font-weight: 900;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.dcu-tab-item.active-brand span {
+  transform: skewX(14deg);
+}
+
+.dcu-right-note {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   2. STICKY MAIN HEADER WITH "BATMAN: HUSH" STYLE LOGO
+   ========================================================================== */
+
+.dcu-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(10, 16, 29, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+.dcu-navbar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.7rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Iconic Batman: Hush Cowl-Blue Bat Crest + Crimson-Outlined White Title */
+.hush-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+}
+
+.hush-bat-crest {
+  width: 62px;
+  height: 38px;
+  background: linear-gradient(145deg, #164e87 0%, #0b2545 100%);
+  border: 2px solid var(--hush-red);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 16px rgba(0, 107, 230, 0.45), 3px 3px 0 #04070d;
+  transition: transform 0.2s ease;
+}
+
+.hush-logo:hover .hush-bat-crest {
+  transform: scale(1.07) rotate(-2deg);
+}
+
+.hush-bat-crest svg {
+  width: 44px;
+  height: 24px;
+  fill: #ffffff;
+  filter: drop-shadow(0 1px 2px #000);
+}
+
+.hush-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.hush-logo-title {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.72rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  /* Signature Batman: Hush Crimson Red Outline! */
+  text-shadow:
+    -1.5px -1.5px 0 var(--hush-red),
+     1.5px -1.5px 0 var(--hush-red),
+    -1.5px  1.5px 0 var(--hush-red),
+     1.5px  1.5px 0 var(--hush-red),
+     3px    3px   0 #04070d;
+}
+
+.hush-logo-sub {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--hush-jade);
+  margin-top: 2px;
+}
+
+.nav-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nav-region-select {
+  background: var(--bg-surface);
+  color: var(--text-white);
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.api-connect-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #006be6 0%, #0284c7 100%);
+  color: #ffffff;
+  border: 2px solid #04070d;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 #04070d;
+  padding: 0.46rem 0.9rem;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.api-connect-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.vault-comic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--bg-surface);
+  color: #ffffff;
+  border: 2px solid var(--belt-gold);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 #04070d;
+  padding: 0.44rem 0.9rem;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.vault-comic-btn:hover,
+.vault-comic-btn.active {
+  background: var(--belt-gold);
+  color: #060a12;
+}
+
+.vault-badge {
+  background: var(--hush-red);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.04rem 0.46rem;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+/* ==========================================================================
+   3. "BATMAN: HUSH" COLLECTION HERO BANNER (Alex Sinclair Storm Teal & Cobalt)
+   ========================================================================== */
+
+.hush-hero-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 28%, rgba(45, 212, 191, 0.34) 0%, rgba(25, 133, 161, 0.18) 38%, transparent 68%),
+    linear-gradient(125deg, #071322 0%, #0d2f45 48%, #135063 82%, #0b243b 100%);
+  border-bottom: 4px solid #04070d;
+  box-shadow: inset 0 -40px 65px rgba(10, 16, 29, 0.85);
+}
+
+/* Jim Lee Comic Rain Diagonal Streaks */
+.hush-rain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: repeating-linear-gradient(
+    -68deg,
+    transparent 0px,
+    transparent 22px,
+    rgba(186, 230, 253, 0.55) 22px,
+    rgba(186, 230, 253, 0.55) 23px
+  );
+}
+
+/* Gotham Cathedral Gargoyle & Skyline Silhouette SVG */
+.hush-gargoyle-svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(680px, 65vw);
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.46;
+}
+
+.hush-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2.6rem 1.25rem 2.8rem;
+}
+
+.collection-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.hush-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.78rem;
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid #04070d;
+  box-shadow: 3px 3px 0 #04070d;
+}
+
+.hush-badge.blue {
+  background: var(--dc-blue);
+  color: #ffffff;
+}
+
+.hush-badge.teal {
+  background: var(--hush-jade);
+  color: #041318;
+}
+
+.hush-badge.gold {
+  background: var(--belt-gold);
+  color: #060911;
+}
+
+.hush-badge.red {
+  background: var(--hush-red);
+  color: #ffffff;
+}
+
+/* Iconic Batman: Hush Title Lockup */
+.hush-hero-title {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(2.4rem, 5.5vw, 4.1rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.02;
+  color: #ffffff;
+  text-shadow:
+    -2px -2px 0 var(--hush-red),
+     2px -2px 0 var(--hush-red),
+    -2px  2px 0 var(--hush-red),
+     2px  2px 0 var(--hush-red),
+     5px  5px 0 #04070d;
+  margin-bottom: 0.45rem;
+}
+
+.hush-hero-subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hush-jade);
+  text-shadow: 2px 2px 0 #04070d;
+  margin-bottom: 0.9rem;
+}
+
+.hush-hero-desc {
+  max-width: 740px;
+  font-size: 1rem;
+  color: #e2e8f0;
+  line-height: 1.55;
+  margin-bottom: 1.45rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.hush-hero-desc strong {
+  color: var(--belt-gold);
+}
+
+/* ==========================================================================
+   4. COLORFUL MODERN COMIC SEARCH BAR + BIG SEARCH BUTTON
+   ========================================================================== */
+
+.hush-search-card {
+  max-width: 940px;
+  background: rgba(11, 20, 38, 0.92);
+  backdrop-filter: blur(12px);
+  border: 2.5px solid #04070d;
+  outline: 2px solid rgba(45, 212, 191, 0.5);
+  border-radius: 10px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 6px 6px 0 #04070d;
+  padding: 1.15rem;
+}
+
+.format-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.format-tab {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-light);
+  border: 1.5px solid rgba(148, 163, 184, 0.25);
+  border-radius: 6px;
+  padding: 0.42rem 0.92rem;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.format-tab:hover {
+  background: rgba(0, 107, 230, 0.22);
+  border-color: var(--dc-blue-bright);
+  color: #ffffff;
+}
+
+.format-tab.active {
+  background: var(--dc-blue);
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 107, 230, 0.5);
+}
+
+.comic-search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.comic-input-container {
+  position: relative;
+  flex: 1 1 340px;
+  display: flex;
+  align-items: center;
+}
+
+.input-lead-icon {
+  position: absolute;
+  left: 1rem;
+  width: 21px;
+  height: 21px;
+  color: var(--hush-jade);
+  pointer-events: none;
+}
+
+.comic-search-input {
+  width: 100%;
+  height: 54px;
+  background: #060b16;
+  color: #ffffff;
+  border: 2px solid rgba(56, 189, 248, 0.4);
+  border-radius: 8px;
+  padding: 0 2.8rem 0 2.95rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.comic-search-input::placeholder {
+  color: #64748b;
+}
+
+.comic-search-input:focus {
+  border-color: var(--hush-jade);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+}
+
+.comic-clear-btn {
+  position: absolute;
+  right: 0.65rem;
+  width: 30px;
+  height: 30px;
+  background: var(--bg-card);
+  color: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 6px;
+  font-weight: 900;
+  cursor: pointer;
+  display: none;
+  place-items: center;
+}
+
+.comic-clear-btn.visible {
+  display: grid;
+}
+
+.comic-clear-btn:hover {
+  background: var(--hush-red);
+  border-color: var(--hush-red);
+}
+
+/* PROMINENT DC ELECTRIC BLUE SEARCH BUTTON */
+.comic-search-btn {
+  height: 54px;
+  padding: 0 1.75rem;
+  background: linear-gradient(135deg, #0077ff 0%, #0055cc 100%);
+  color: #ffffff;
+  border: 2.5px solid #04070d;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #04070d, 0 0 18px rgba(0, 119, 255, 0.4);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+  white-space: nowrap;
+}
+
+.comic-search-btn svg {
+  width: 21px;
+  height: 21px;
+  stroke: #ffffff;
+  stroke-width: 2.8;
+}
+
+.comic-search-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.comic-search-btn:active {
+  transform: translateY(1px);
+}
+
+/* UTILITY-BELT GOLD SURPRISE ME BUTTON */
+.comic-random-btn {
+  height: 54px;
+  padding: 0 1.2rem;
+  background: linear-gradient(135deg, #ffca28 0%, #eab308 100%);
+  color: #060911;
+  border: 2.5px solid #04070d;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #04070d;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+  white-space: nowrap;
+}
+
+.comic-random-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.trending-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.trending-label {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--belt-gold);
+  margin-right: 0.2rem;
+}
+
+.trend-tag {
+  background: rgba(25, 133, 161, 0.18);
+  color: #e2e8f0;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  border-radius: 999px;
+  padding: 0.22rem 0.68rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.trend-tag:hover {
+  background: var(--hush-jade);
+  color: #041217;
+  border-color: var(--hush-jade);
+}
+
+/* ==========================================================================
+   5. DC UNIVERSE INFINITE 2-COLUMN WORKSPACE (SIDEBAR FILTERS + ISSUE GRID)
+   ========================================================================== */
+
+.dcu-workspace {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/* Left DCU-Style Filter & Database Sidebar */
+.dcu-sidebar {
+  position: sticky;
+  top: 76px;
+  background: var(--bg-sidebar);
+  border: 2px solid #04070d;
+  outline: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 #04070d;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.sidebar-block-title {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hush-jade);
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 2px solid rgba(45, 212, 191, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.genre-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.genre-pill {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-light);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 6px;
+  padding: 0.48rem 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.genre-pill::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(148, 163, 184, 0.45);
+  border-radius: 3px;
+}
+
+.genre-pill:hover {
+  background: rgba(0, 107, 230, 0.16);
+  color: #ffffff;
+  border-color: var(--dc-blue-bright);
+}
+
+.genre-pill.active {
+  background: rgba(0, 107, 230, 0.28);
+  color: #ffffff;
+  border-color: var(--dc-blue-bright);
+}
+
+.genre-pill.active::after {
+  background: var(--dc-blue-bright);
+  border-color: #ffffff;
+}
+
+/* Database Feeds Status inside Sidebar */
+.db-feeds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.db-feed-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #080e1a;
+  color: var(--text-muted);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 5px;
+  padding: 0.32rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+.db-feed-pill.connected {
+  color: var(--hush-jade);
+  border-color: rgba(45, 212, 191, 0.4);
+}
+
+.sync-now-btn {
+  width: 100%;
+  margin-top: 0.55rem;
+  background: linear-gradient(135deg, #1985a1 0%, #0f4c5c 100%);
+  color: #ffffff;
+  border: 2px solid #04070d;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 #04070d;
+  padding: 0.55rem 0.8rem;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.sync-now-btn:hover {
+  filter: brightness(1.15);
+}
+
+.auto-scroll-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   6. RIGHT MAIN COLLECTION AREA & COMIC ISSUE CARDS
+   ========================================================================== */
+
+.dcu-main-column {
+  min-width: 0;
+}
+
+.catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid rgba(56, 189, 248, 0.2);
+}
+
+.catalog-heading-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.heading-bar-accent {
+  width: 6px;
+  height: 28px;
+  background: linear-gradient(180deg, var(--dc-blue-bright) 0%, var(--hush-jade) 100%);
+  border-radius: 3px;
+}
+
+.catalog-heading {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.header-right-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.catalog-stats {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--hush-jade);
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+}
+
+.sort-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sort-label {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.comic-select {
+  background: var(--bg-surface);
+  color: #ffffff;
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 0.36rem 0.65rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.live-radar-banner {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(0, 107, 230, 0.18);
+  color: #bae6fd;
+  border: 1.5px solid var(--dc-blue-bright);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.live-radar-banner.active {
+  display: flex;
+}
+
+.mini-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(56, 189, 248, 0.25);
+  border-top-color: var(--hush-jade);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* DC Universe Infinite Issue Cover Cards Grid */
+.comic-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 1.35rem;
+}
+
+.comic-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 2px solid #04070d;
+  outline: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 4px 4px 0 #04070d;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s ease, outline-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comic-card:hover {
+  transform: translateY(-5px);
+  outline: 2px solid var(--hush-jade);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.68), 0 0 22px rgba(45, 212, 191, 0.22);
+}
+
+/* DC Universe Infinite "FREE" Issue Pill Sticker */
+.comic-sticker {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  background: var(--free-emerald);
+  color: #04130d;
+  border: 2px solid #04070d;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 #04070d;
+  padding: 0.14rem 0.55rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.comic-sticker.instant {
+  background: var(--belt-gold);
+  color: #060911;
+}
+
+.comic-sticker.anime {
+  background: var(--hush-red);
+  color: #ffffff;
+}
+
+.comic-sticker.series {
+  background: var(--dc-blue);
+  color: #ffffff;
+}
+
+.card-upper {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 0.95rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(25, 133, 161, 0.12) 0%, transparent 100%);
+}
+
+.comic-poster-frame {
+  position: relative;
+  width: 118px;
+  aspect-ratio: 2 / 3;
+  border: 2.5px solid #04070d;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 #04070d;
+  background: #070d19;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.comic-poster-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.comic-card:hover .comic-poster-frame img {
+  transform: scale(1.05);
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.meta-tag {
+  background: rgba(0, 107, 230, 0.22);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 4px;
+  padding: 0.08rem 0.44rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.meta-tag.rating {
+  background: rgba(245, 183, 0, 0.16);
+  color: var(--belt-gold);
+  border-color: rgba(245, 183, 0, 0.4);
+}
+
+.meta-tag.year {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-light);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.title-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.comic-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.14rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 0.38rem;
+}
+
+.bookmark-btn {
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-light);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 6px;
+  font-size: 0.98rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.bookmark-btn:hover,
+.bookmark-btn.saved {
+  background: var(--belt-gold);
+  color: #060911;
+  border-color: #04070d;
+}
+
+.comic-synopsis {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.genre-mini-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.48rem;
+}
+
+.genre-mini {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--hush-jade);
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  border-radius: 4px;
+  padding: 0.06rem 0.4rem;
+}
+
+/* Free Websites Action Drawer */
+.free-links-box {
+  margin-top: auto;
+  padding: 0.85rem 1rem 1rem;
+  background: #0c1426;
+  border-top: 1.5px solid rgba(56, 189, 248, 0.16);
+}
+
+.free-links-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.free-links-title {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hush-jade);
+}
+
+.copy-links-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-light);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 4px;
+  padding: 0.14rem 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.copy-links-btn:hover {
+  background: var(--dc-blue);
+  color: #ffffff;
+  border-color: var(--dc-blue-bright);
+}
+
+.free-buttons-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.free-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  text-decoration: none;
+  padding: 0.35rem 0.62rem;
+  border-radius: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--bg-card-hover);
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.free-btn:hover {
+  background: var(--dc-blue);
+  color: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.free-btn.watch-in-app {
+  background: linear-gradient(135deg, #0077ff 0%, #0055cc 100%);
+  color: #ffffff;
+  border: 1.5px solid #93c5fd;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.free-btn.direct-verified {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.free-btn.direct-verified:hover {
+  background: var(--free-emerald);
+  color: #04130d;
+}
+
+/* Load More Button */
+.load-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.2rem;
+}
+
+.load-more-btn {
+  background: linear-gradient(135deg, #006be6 0%, #1985a1 100%);
+  color: #ffffff;
+  border: 2.5px solid #04070d;
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 #04070d;
+  padding: 0.85rem 2.2rem;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.load-more-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   7. COLLAPSIBLE LEGAL DIRECTORY DRAWER
+   ========================================================================== */
+
+.legal-hub-details {
+  margin-bottom: 1.25rem;
+  background: var(--bg-surface);
+  border: 1.5px solid rgba(56, 189, 248, 0.25);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.legal-hub-summary {
+  padding: 0.75rem 1rem;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+
+.legal-hub-summary::-webkit-details-marker {
+  display: none;
+}
+
+.legal-hub-inner {
+  padding: 0.85rem 1rem 1rem;
+  border-top: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.copy-all-hub-btn {
+  background: var(--belt-gold);
+  color: #060911;
+  border: 1.5px solid #04070d;
+  border-radius: 5px;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+}
+
+.legal-sites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 0.5rem;
+}
+
+.legal-site-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #080e1b;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 6px;
+  padding: 0.42rem 0.65rem;
+  font-size: 0.75rem;
+}
+
+.legal-site-info {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.legal-site-name {
+  font-weight: 700;
+  color: #ffffff;
+  display: block;
+}
+
+.legal-site-url {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--hush-jade);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legal-row-actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.mini-action-btn {
+  background: var(--bg-card);
+  color: #ffffff;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 4px;
+  padding: 0.18rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mini-action-btn:hover {
+  background: var(--dc-blue);
+}
+
+/* ==========================================================================
+   8. MODALS, EMPTY STATE, TOAST & FOOTER
+   ========================================================================== */
+
+.comic-empty {
+  grid-column: 1 / -1;
+  background: var(--bg-surface);
+  border: 2px solid rgba(56, 189, 248, 0.3);
+  border-radius: 10px;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.comic-empty h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: var(--hush-jade);
+  margin-bottom: 0.5rem;
+}
+
+.comic-empty p {
+  color: var(--text-light);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.theater-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(4, 8, 16, 0.9);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+}
+
+.theater-backdrop.open {
+  display: flex;
+}
+
+.theater-comic-box,
+.api-modal-box {
+  width: 100%;
+  max-width: 960px;
+  background: var(--bg-surface);
+  border: 2.5px solid var(--dc-blue-bright);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.api-modal-box {
+  max-width: 650px;
+}
+
+.theater-top {
+  background: linear-gradient(90deg, #0055c4 0%, #16697a 100%);
+  color: #ffffff;
+  padding: 0.8rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.theater-heading {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.theater-close-btn {
+  background: rgba(4, 7, 13, 0.65);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  padding: 0.32rem 0.8rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.theater-close-btn:hover {
+  background: var(--hush-red);
+  border-color: var(--hush-red);
+}
+
+.theater-screen {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+
+.theater-screen iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.theater-bottom {
+  padding: 0.85rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+.api-modal-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.api-info-card {
+  background: #080e1b;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  line-height: 1.55;
+}
+
+.api-info-card strong {
+  color: var(--hush-jade);
+}
+
+.api-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.api-field label {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.api-field input {
+  height: 44px;
+  background: #060b16;
+  color: #ffffff;
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  border-radius: 6px;
+  padding: 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.api-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.comic-toast {
+  position: fixed;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  z-index: 150;
+  background: linear-gradient(135deg, #006be6 0%, #16697a 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  padding: 0.65rem 1.15rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: translateY(140%);
+  transition: transform 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  pointer-events: none;
+}
+
+.comic-toast.show {
+  transform: translateY(0);
+}
+
+.comic-footer {
+  border-top: 3px solid var(--dc-blue);
+  background: #060a14;
+  padding: 2.2rem 1.25rem;
+  text-align: center;
+}
+
+.comic-footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 760px;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .dcu-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .dcu-sidebar {
+    position: static;
+  }
+
+  .genre-pills {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .genre-pill {
+    width: auto;
+    gap: 0.45rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .dcu-right-note {
+    display: none;
+  }
+
+  .comic-search-form {
+    flex-direction: column;
+  }
+
+  .comic-input-container {
+    flex: 1 1 auto;
+  }
+
+  .comic-search-btn,
+  .comic-random-btn {
+    width: 100%;
+  }
+
+  .comic-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
